@@ -1,58 +1,43 @@
+# Delimma: an interactive comic
 
-# Delimma - Interactive Comic
+A short web comic where the reader makes one decision under time pressure.
+Panels are images; you page through them with arrow buttons, and on the
+third panel you get **6 seconds** to choose A or B while a ticking sound
+plays. Each choice leads to its own ending, and not choosing in time leads
+to a third. Each ending offers **Begin** (start again) or **End** (back to
+the start page).
 
-Delimma is an interactive comic that immerses readers in a story full of choices. Follow the protagonist as they navigate through life-altering decisions, with the outcomes determined by your selections.
+**Live:** <https://iam-agyenim.github.io/Comic/index.html>
 
-## Features
+Made as a team: Liz (team leader), Richmond, Ian and David.
+`TODO(you):` name the course, and say which parts you made (art, story,
+code, sound).
 
-- **Interactive Choices:** Make decisions at critical points in the story, and see how they impact the narrative.
-- **Audio and Video Integration:** Background music, sound effects, and timer videos enhance the experience.
-- **Smooth Navigation:** Use the navigation buttons to move between comic panels and choices.
-- **Responsive Design:** Optimized for both desktop and mobile viewing.
-- **Engage with Us:** Links to Discord, Instagram, Webtoons, and TikTok for community engagement.
+## How it is built
 
-## Demo
-[Check out](https://iam-agyenim.github.io/Comic/index.html) directly in your browser.
+| File | Role |
+|---|---|
+| `index.html` | landing page |
+| `displayC.html` | the comic: panel image, arrows, choice buttons, five `<audio>` elements |
+| `script.js` | page logic: which panel shows, the 6-second choice timer, sounds |
+| `style.css` | layout, with `@media` rules for small screens |
 
-## Technologies Used
+All the story logic is in `updateComicPage()` in `script.js`, keyed on the
+panel index: panel 2 (the third image) is the choice, panels 5, 8 and 10 are
+the endings, and panels 4 and 7 play a door-break sound. The Previous button
+is hidden on the choice and ending panels, so you cannot go back and change
+your answer.
 
-- **HTML5:** Structure of the comic display and navigation.
-- **CSS3:** Responsive and visually appealing layout, designed for an immersive experience.
-- **JavaScript:** Core logic for the interactive elements, including button clicks, page transitions, and audio/video control.
-- **Font Awesome:** Icons used in the navigation.
-- **Tailwind CSS:** Utility-first CSS framework to make styling efficient.
+Uses Tailwind CSS 2.2 and Font Awesome from a CDN.
 
-## How to Use
+## Notes
 
-1. **Start the Comic:** Open the project in your browser and click the "Start" button.
-2. **Navigate the Comic:** Use the arrow buttons to move between comic panels.
-3. **Make Choices:** Choose between different options on critical panels and see the story unfold.
-4. **Replay the Comic:** You can reset and replay the comic, making different choices for alternate endings.
+- Browsers block sound until the reader has clicked something, so the
+  first audio may not play; the code catches that error and carries on.
+- The landing page links to Discord, Instagram, Webtoons and TikTok. The
+  Discord link is a public "comicbooks" invite and the Webtoons link is the
+  Webtoons home page. `TODO(you):` check whether the Instagram and TikTok
+  accounts belong to your team, and remove any link that is not about this
+  comic.
 
-## File Structure
-
-- `index.html` - The landing page with information about the comic.
-- `displayC.html` - The main interactive comic page.
-- `style.css` - Styling for the comic and overall layout.
-- `script.js` - JavaScript for managing user interaction, audio/video, and navigation.
-
-## Authors
-
-- **Liz** - Team Leader
-- **Richmond** - Team Member
-- **Ian** - Team Member
-- **David** - Team Member
-
-## Join the Community
-
-- [Discord](https://discord.com/invite/comicbooks)
-- [Instagram](https://www.instagram.com/comicboom_ve/profilecard)
-- [Webtoons](https://m.webtoons.com/en/)
-- [TikTok](https://www.tiktok.com/@j.a.d.o.k.a.r)
-
-## License
-
-This project is licensed under the MIT License. Feel free to fork, modify, and contribute.
-
-
-
+`TODO(you):` if you used AI coding assistants on this, add the line "Built with help from AI coding assistants."
